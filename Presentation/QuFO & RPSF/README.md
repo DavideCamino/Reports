@@ -9,6 +9,8 @@ TODO
     - Forse togliere l'immagine se confonde
   - [ ] Slide 5:
     - Prima della formulazione QUBO a destra mettere la definizione (quindi la formula che permette di costruire il grafo)
+  - [ ] Slide 6:
+    - Aggiungere Max Clique
   - [ ] Slide 7:
     - Dare un'idea di cosa sia una mappa
   - [ ] Slide 8:
