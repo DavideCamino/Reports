@@ -15,6 +15,7 @@
 \usepackage{graphicx}
 \usepackage{afterpage}
 \usepackage{subcaption}
+\usepackage{lineno}
 \usepackage[backend=biber]{biblatex}
 
 \bibliography{bibliography}
@@ -28,7 +29,7 @@
 \begin{document}
 	
 	\maketitle
-	
+	\linenumbers
 	\begin{abstract}
 		In questo report vengono presentati alcuni esperimenti sulla fattorizzazione di numeri interi mediante un programma che esegue moltiplicazioni. L'idea consiste nell'implementare in Verilog un programma che moltiplica due valori $A$ e $B$, ottenendo un risultato $C$. Il programma viene quindi trasformato in un circuito digitale e, successivamente, in un problema Ising. La funzione di energia così ottenuta codifica i vincoli logici del circuito, mentre il quantum annealer cerca una configurazione che ne minimizzi l'energia. Il minimo globale corrisponde al soddisfacimento di tutti i vincoli e permette quindi di sfruttare una forma di reversibilità del calcolo: fissando il valore dell'output $C$, le relazioni logiche tra ingressi e uscita consentono di ricavare i fattori $A$ e $B$ come risultato del processo di annealing.
 		
