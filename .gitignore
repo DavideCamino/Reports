@@ -23,6 +23,7 @@
 *.synctex.gz
 *.run.xml
 *.bcf
+*.snm
 
 # Minted
 *_minted
