@@ -1,0 +1,58 @@
+\begin{figure}[H]
+	\begin{tikzpicture}[
+			scale=0.63, transform shape,
+			node distance=7mm,
+			font=\small,
+			flow/.style={-{Stealth[length=1.2mm]},draw=black!75, fill=none},
+			line/.style={-,draw=black!75, fill=none},
+			process box/.style={
+				draw=black!55, fill=none, rounded corners=2pt,
+				text width=7cm, align=center, inner sep=6pt
+			},
+			quantum/.style={
+				process box, draw=blue!70!black, fill=none
+			},
+			ellipsis/.style={
+				draw=black!75, dashed
+			},
+			decision/.style={
+				diamond, aspect=3.5, draw=black!55, fill=none,
+				align=center, inner sep=2pt
+			},
+			edge text/.style={font=\footnotesize, inner sep=2pt}
+		]
+		
+		% The three quantum operations.
+		\node[quantum] (prepare)
+		{\textbf{Superposition and modular exponentiation}\\[3pt]
+			Choose \(m\) such that \(Q=2^m \geq N^2\); \\
+			Prepare superposition of  \(x=0,\ldots,Q-1\) ;\\
+			Compute \(a^x\bmod N\) into a second register.};
+			
+		\node[quantum,below=of prepare] (measure)
+		{\textbf{Measure second register}\\[3pt]
+			Reading \(l\) means that only \(x\) such that \\  \(a^x\bmod N = l\)
+			survive in the first register
+		};
+		
+		\node[quantum, below=of measure] (fourier)
+		{\textbf{Fourier transform}\\[3pt]
+			Apply the inverse quantum Fourier transform to the
+			exponent register.};
+		
+		\node[quantum, below=of fourier] (sample)
+		{\textbf{Sampling exponent register}\\[3pt]
+			The probability peaks near\\[2pt]
+			\(\displaystyle y=\frac{kQ}{r},\qquad k=0,\ldots,r-1,\)\\[2pt]
+			where \(r\) is the period of \(a^x\bmod N\).};	
+			
+		\coordinate[above=7mm of prepare] (up);
+		\coordinate[below=7mm of sample] (down);
+	
+		\draw[flow] (prepare) -- (measure);
+		\draw[flow] (measure) -- (fourier);
+		\draw[flow] (fourier) -- (sample);
+		\draw[ellipsis, -{Stealth[length=1.2mm]}] (up) -- (prepare);
+		\draw[ellipsis] (down) -- (sample);
+	\end{tikzpicture}
+\end{figure}

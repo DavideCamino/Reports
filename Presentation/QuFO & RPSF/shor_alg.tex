@@ -1,0 +1,82 @@
+\begin{figure}[H]
+	\begin{tikzpicture}[
+			scale=0.53, transform shape,
+			node distance=7mm,
+			font=\small,
+			flow/.style={-{Stealth[length=1.2mm]},draw=black!75, fill=none},
+			line/.style={-,draw=black!75, fill=none},
+			process box/.style={
+				draw=black!55, fill=none, rounded corners=2pt,
+				text width=7cm, align=center, inner sep=6pt
+			},
+			quantum/.style={
+				process box, draw=blue!70!black, fill=none
+			},
+			quantum frame/.style={
+				draw=blue!70!black, dashed, thick, rounded corners=4pt,
+				inner sep=4mm
+			},
+			decision/.style={
+				diamond, aspect=3.5, draw=black!55, fill=none,
+				align=center, inner sep=2pt
+			},
+			edge text/.style={font=\footnotesize, inner sep=2pt}
+		]
+		
+		\node[process box] (input)
+		{\(N = p\cdot q\)};
+		
+		\node[process box, below=of input] (choose)
+		{Choose a random base \(1<a<N\).\\
+			Compute \(d=\gcd(a,N)\).};
+		
+		\node[decision, below=of choose] (gcd)
+		{Is \(p>1\)?};
+		
+		\node[process box, right=18mm of gcd, text width=4cm] (early)
+		{factors: \(p\) and \(N/p\).};
+		
+		\node[
+			quantum, 
+			below= of gcd, 
+			font=\small\bfseries\color{blue},
+			inner ysep=4mm
+		] (quantum)
+		{Quantum period sampling};
+		
+		\node[process box, below= of quantum] (recover)
+		{\textbf{Classical period recovery}\\
+			Continued fractions on \(y/Q\) to recover \(r\)};
+		
+		\node[decision, below=of recover] (even)
+		{Is \(r\) even?};
+		
+		\node[process box, below=of even] (extract)
+		{Compute \(g=\gcd(a^{r/2}-1,N)\).};
+		
+		\node[decision, below=of extract] (factor)
+		{Is \(1<g<N\)?};
+		
+		\node[process box, below=of factor] (done)
+		{Return the factors \(g\) and \(N/g\).};
+		
+		\draw[flow] (input) -- (choose);
+		\draw[flow] (choose) -- (gcd);
+		\draw[flow] (gcd) -- node[edge text,above]{yes} (early);
+		\draw[flow] (gcd) -- node[edge text,right,pos=0.35]{no} (quantum);
+		\draw[flow] (quantum) -- (recover);
+		\draw[flow] (recover) -- (even);
+		\draw[flow] (even) -- node[edge text,right]{yes} (extract);
+		\draw[flow] (extract) -- (factor);
+		\draw[flow] (factor) -- node[edge text,right]{yes} (done);
+		
+		% Route both retries outside the dashed quantum frame.
+		\coordinate[left=8mm of extract.west] (retry);
+		\draw[line] (factor.west) -- node[edge text,above]{no}
+		(retry |- factor.west);
+		\draw[line] (even.west) -- node[edge text,above]{no}
+		(retry |- even.west);
+		\draw[flow] (retry |- factor.west) |- (choose.west);
+		
+	\end{tikzpicture}
+\end{figure}	

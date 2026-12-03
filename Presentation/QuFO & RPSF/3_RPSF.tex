@@ -1,0 +1,85 @@
+\title{RPSF \\ {\normalsize Risk V Path Sum Formulation of quantum mechanic}}
+\author{Davide}
+
+\begin{frame}[plain]{}
+	\maketitle
+\end{frame}
+
+
+
+\begin{frame}{Integral to Summation}
+	\begin{minipage}{.48\linewidth}
+		\vspace{.5cm}
+		\begin{block}{Path-integral formulation (Feynman)}
+			\vspace{.5cm}
+			The transition amplitude from
+			$(q_i,t_i)$ to $(q_f,t_f)$ is a sum over histories:
+			\vspace{.2cm}
+			
+			\[
+				K(q_f,t_f;q_i,t_i) =
+				\int_{q(t_i)=q_i}^{q(t_f)=q_f}\!\mathcal D q\;
+				e^{iS[q]/\hbar}
+			\]
+			\vspace{.2cm}
+			\[
+				S[q]=\int_{t_i}^{t_f}\!\mathcal L(q,\dot q,t)\,dt
+			\]
+		\end{block}
+	\end{minipage}
+	\hfill
+	\pause
+	\begin{minipage}{.42\linewidth}
+		\vspace{.5cm}
+		\begin{block}{Gates = Discretization}
+			\vspace{.5cm}
+			For gates $U_1,\ldots,U_L$ and input $\ket{x}$:
+			\vspace{.2cm}
+			
+			\begin{align*}
+				A(y)=&\braket{y|U_L\cdots U_1|x} = \\
+				=& \sum_{\substack{x_1,\ldots,x_{L-1}\\x_0=x,\;x_L=y}} \quad \underbrace{\prod_{t=1}^{L}\braket{x_t|U_t|x_{t-1}}}_{\text{weight of one path}}
+			\end{align*}
+		\end{block}
+	\end{minipage}
+\end{frame}
+
+
+
+\begin{frame}{Experiment 1: Map $\rightleftarrows$ Reduce + Prune if needed}
+	\begin{center}
+		\begin{enumerate}
+			\item \textbf{Map:} Generate complete paths until a memory high-water mark
+			\vspace{.3cm}
+			\item \textbf{Reduce:} Merge terminal weights into accumulators by output key
+			\vspace{.3cm}
+			\item \textbf{Prune:} If needed, discard partial accumulators (track the discarded mass)
+			\vspace{.3cm}
+			\item \textbf{Repeat or Termination} (early)
+		\end{enumerate}
+	\end{center}
+\end{frame}
+
+
+
+\begin{frame}{Experiment 2: blocks of $N$ final outcomes}
+	\begin{center}
+		\vspace{.7cm}
+		\begin{enumerate}
+			\item \textbf{Output:} select $N$ bit strings and allocate one complex accumulator for each.
+			\vspace{.3cm}
+			\item \textbf{Evaluate \emph{all} Path} accepting contributions only for the current output
+			\vspace{.3cm}
+			\item \textbf{Sum Contribution} by output key
+			\vspace{.3cm}
+			\item \textbf{Restart} with other $N$ output
+		\end{enumerate}
+	\end{center}
+	\pause
+	\vspace{.6cm}
+	\begin{itemize}
+		\item Write down all the results can still require exponential space
+		\vspace{.3cm}
+		\item Of particular interest when we expect a certain output
+	\end{itemize}
+\end{frame}
