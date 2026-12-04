@@ -26,12 +26,82 @@
 
 
 
+\begin{frame}{Shor's math\hspace{.5cm}{\small  Ex $N = 33$}}
+	\begin{minipage}{\linewidth}
+		\begin{overlayarea}{\linewidth}{\textheight}
+		\onslide<1->{
+			\begin{block}{Find the period $r$}
+				\begin{enumerate}
+					\item Choose $a$ such that $\gcd (a, N) = 1$:
+					\begin{itemize}
+						\item [-] $a = 13$
+					\end{itemize}
+					\onslide<2->{
+					\item Evaluate $a^x \mod(N)$ with $x = 0,1,2,3,\dots$ until find a repetition: \onslide<3->{\color<3>{red}$r = 10$}
+					\begin{itemize}
+						\item [-] {\color<3>{red}$13^0 \mod(33)= 1 \mod(33) = 1$}
+						\only<2-3> {
+						\item [-] $13^1 \mod(33)= 13 \mod(33) = 13$
+						\item [-] $\vdots$
+						\item [-] $13^9 \mod(33)= 10604499373 \mod(33) = 28$
+						}	
+						\item [-] {\color<3>{red}$13^{10} \mod(33)= 137858491849 \mod(33) = 1$}
+						\only<2-3> { \item [-] $13^{11} \mod(33)= 1792160394037 \mod(33) = 13$ }
+					\end{itemize}
+				}
+				\end{enumerate}
+			\end{block}
+		}
+		\onslide<5->{
+			\begin{block}{From $r$ to factors}
+				\begin{enumerate}
+					\onslide<5->{
+						\item [3.] Compute $p = \gcd(a^{r/2}-1, N)$ 
+						\begin{itemize}
+							\item [-] $p = \gcd(13^5 - 1, 33) = \gcd(371292,33)= 3$
+						\end{itemize}
+					}
+					\onslide<6->{
+						\item[4.] $N = p \cdot \frac {N}{p}$
+						\begin{itemize}
+							\item [-] $33 = 3 \cdot \frac{33}{3}\rightarrow 33 = 3 \cdot 11$ 
+						\end{itemize}
+					}
+				\end{enumerate}
+			\end{block}
+		}
+	\end{overlayarea}
+	\end{minipage}
+\end{frame}
+
+\begin{frame}{Why Fourier?}
+	\begin{minipage}{\linewidth}
+		\begin{minipage}{.49\linewidth}
+			content...
+		\end{minipage}
+		\hfill
+		\begin{minipage}{.49\linewidth}
+			content...
+		\end{minipage}
+	\end{minipage}
+	\begin{minipage}{\linewidth}
+		\begin{minipage}{.49\linewidth}
+			content...
+		\end{minipage}
+		\hfill
+		\begin{minipage}{.49\linewidth}
+			content...
+		\end{minipage}
+	\end{minipage}
+\end{frame}
+
 \begin{frame}{Shor's core idea}
 	\begin{minipage}{.49\linewidth}
 		\input{shor_alg}
 	\end{minipage}
 	\hfill
 	\begin{minipage}{.49\linewidth}
+		\pause
 		\input{shor_alg_q}
 	\end{minipage}
 \end{frame}
